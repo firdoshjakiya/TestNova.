@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>TestNova | Futuristic Learning Platform</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Sora:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0f1a 0%, #03050a 100%);
+            font-family: 'Inter', sans-serif;
+            color: #eef2ff;
+            line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            z-index: -1;
+            pointer-events: none;
+            animation: floatBlob 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 60vw;
+            height: 60vw;
+            background: #0a4c4a;
+            top: -20vh;
+            left: -20vw;
+        }
+
+        .blob-2 {
+            width: 50vw;
+            height: 50vw;
+            background: #1a5f6e;
+            bottom: -10vh;
+            right: -10vw;
+            animation-duration: 25s;
+        }
+
+        .blob-3 {
+            width: 40vw;
+            height: 40vw;
+            background: #0b3b44;
+            top: 40vh;
+            left: 30vw;
+            animation-duration: 18s;
+            opacity: 0.25;
+        }
+
+        @keyframes floatBlob {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(5%, 8%) scale(1.1);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0f1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00f5d4;
+            border-radius: 8px;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        .logo,
+        .section-title,
+        .tilt-card h2,
+        .faq-question {
+            font-family: 'Sora', sans-serif;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ffffff, #00f5d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            z-index: 1000;
+            background: transparent;
+            transition: background 0.3s ease, backdrop-filter 0.3s;
+        }
+
+        .navbar.scrolled {
+            background: rgba(5, 10, 20, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 245, 212, 0.25);
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff, #00f5d4, #7fffd4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 12px rgba(0, 245, 212, 0.3);
+            animation: gentleGlow 3s infinite alternate;
+        }
+
+        @keyframes gentleGlow {
+            0% {
+                text-shadow: 0 0 5px rgba(0, 245, 212, 0.2);
+            }
+
+            100% {
+                text-shadow: 0 0 18px rgba(0, 245, 212, 0.5);
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e0e4f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #00f5d4;
+            text-shadow: 0 0 6px #00f5d4;
+        }
+
+        /* Hero Slideshow */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 90vh;
+            min-height: 600px;
+            overflow: hidden;
+            margin-top: -80px;
+        }
+
+        .slideshow-container {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 30, 30, 0.5) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            flex-wrap: wrap;
+        }
+
+        .hero-about-panel {
+            position: absolute;
+            width:100%;
+            bottom: 40px;
+            left: 5%;
+            z-index: 3;
+            max-width: 460px;
+            background: rgba(8, 18, 28, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            border-left: 3px solid #00f5d4;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-about-panel h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, #00f5d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-about-panel p {
+            font-size: 0.95rem;
+            color: #cfdfee;
+            line-height: 1.4;
+        }
+
+        .hero-right {
+            animation: floatButton 3s infinite ease-in-out;
+        }
+
+        @keyframes floatButton {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .glow-btn {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid #00f5d4;
+            color: #00f5d4;
+            padding: 14px 34px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 0 12px rgba(0, 245, 212, 0.3);
+            font-family: 'Sora', sans-serif;
+        }
+
+        .glow-btn:hover {
+            background: #00f5d4;
+            color: #000;
+            box-shadow: 0 0 30px #00f5d4;
+            transform: scale(1.03);
+        }
+
+        /* common */
+        .section {
+            padding: 80px 5%;
+            position: relative;
+        }
+
+        /* Testimonials + Why Us Integrated */
+        .testimonials-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .testi-card {
+            background: rgba(0, 245, 212, 0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 28px 24px;
+            width: 300px;
+            text-align: center;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(0, 245, 212, 0.5);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .testi-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: #00f5d4;
+            box-shadow: 0 20px 30px -10px black, 0 0 32px rgba(0, 245, 212, 0.7), 0 0 15px rgba(255, 255, 255, 0.3);
+            background: rgba(0, 245, 212, 0.2);
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #0f3a3a, #021212);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00f5d4;
+            border: 1.5px solid #00f5d4;
+            box-shadow: 0 0 12px #00f5d4;
+        }
+
+        .testi-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 10px 0 6px;
+        }
+
+        .testi-review {
+            color: #e0edff;
+            font-size: 0.9rem;
+            margin: 12px 0;
+        }
+
+        .stars {
+            color: #ffd966;
+            letter-spacing: 3px;
+        }
+
+        .whyus-banner {
+            background: linear-gradient(115deg, rgba(0, 30, 35, 0.85), rgba(0, 20, 25, 0.9));
+            backdrop-filter: blur(16px);
+            border-radius: 40px;
+            padding: 2rem 2.5rem;
+            margin-top: 20px;
+            border: 1px solid rgba(0, 245, 212, 0.6);
+            box-shadow: 0 15px 35px -12px black, 0 0 18px rgba(0, 245, 212, 0.3);
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .whyus-banner:hover {
+            box-shadow: 0 20px 40px -10px #000, 0 0 32px #00f5d4;
+            border-color: #00f5d4;
+        }
+
+        .whyus-banner h3 {
+            font-size: 2rem;
+            font-family: 'Sora', sans-serif;
+            color: #00f5d4;
+            margin-bottom: 1rem;
+        }
+
+        .whyus-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: space-between;
+        }
+
+        .whyus-item {
+            flex: 1;
+            min-width: 180px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #eef;
+        }
+
+        .whyus-item span:first-child {
+            font-size: 1.8rem;
+        }
+
+        /* Courses Section */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .course-card {
+            background: linear-gradient(145deg, rgba(15, 25, 35, 0.7), rgba(8, 18, 28, 0.8));
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 32px 24px;
+            transition: all 0.4s;
+            border: 1px solid rgba(0, 245, 212, 0.25);
+            text-align: left;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            border-color: #00f5d4;
+            box-shadow: 0 20px 30px -10px #000, 0 0 28px rgba(0, 245, 212, 0.4);
+        }
+
+        .course-icon {
+            font-size: 2.8rem;
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+
+        .course-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .course-card p {
+            color: #b8cef0;
+            margin-bottom: 25px;
+        }
+
+        .course-btn {
+            background: none;
+            border: 1px solid #00f5d4;
+            color: #00f5d4;
+            padding: 10px 26px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .course-btn:hover {
+            background: #00f5d4;
+            color: #000;
+            box-shadow: 0 0 16px #00f5d4;
+        }
+
+        /* FAQ Accordion */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: rgba(10, 20, 28, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(0, 245, 212, 0.2);
+            transition: 0.2s;
+        }
+
+        .faq-item.active {
+            border-color: #00f5d4;
+            box-shadow: 0 0 18px rgba(0, 245, 212, 0.3);
+        }
+
+        .faq-question {
+            padding: 1.3rem 1.8rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #f0f4ff;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.6rem;
+            color: #00f5d4;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question::after {
+            content: '−';
+            transform: rotate(0deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 1.8rem;
+            transition: max-height 0.4s ease-out, padding 0.2s;
+            color: #cbd5e6;
+            border-top: 0px solid transparent;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 180px;
+            padding: 0 1.8rem 1.3rem 1.8rem;
+            border-top: 1px solid rgba(0, 245, 212, 0.3);
+        }
+
+        /* Enhanced Footer */
+        .footer {
+            background: rgba(2, 8, 14, 0.9);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(0, 245, 212, 0.25);
+            padding: 60px 5% 40px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-brand .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #00f5d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            color: #aab8d4;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            max-width: 260px;
+        }
+
+        .footer-links-section h4,
+        .footer-social-section h4 {
+            color: #00f5d4;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links-section a {
+            display: block;
+            color: #ccd9f0;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: 0.2s;
+        }
+
+        .footer-links-section a:hover {
+            color: #00f5d4;
+            transform: translateX(6px);
+            display: inline-block;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            transition: 0.2s;
+            cursor: pointer;
+            color: #ccd9f0;
+        }
+
+        .social-item:hover {
+            color: #00f5d4;
+            text-shadow: 0 0 4px #00f5d4;
+            transform: translateX(4px);
+        }
+
+        .social-icon {
+            font-size: 1.4rem;
+            width: 32px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            color: #6b7a94;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(0, 245, 212, 0.1);
+            padding-top: 30px;
+        }
+
+        /* Scroll Animations */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .hero-content {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .hero-about-panel {
+                position: absolute;
+                bottom: auto;
+                left: 5%;
+                right: 5%;
+                box-sizing: border-box;
+                margin-top: 20px;
+                width: 90%;
+                margin-bottom: 20px;
+            }
+
+            .hero {
+                height: auto;
+                min-height: 650px;
+            }
+
+            .hero-right {
+                margin-top: 20px;
+            }
+
+            .whyus-grid {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .footer-grid {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .testi-card {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .whyus-banner {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo">TestNova.</div>
+        <div class="nav-links"><a href="#">About Us</a><a href="#">Contact</a><a href="#">Login</a></div>
+    </nav>
+
+    <section class="hero">
+        <div class="slideshow-container" id="slideshow">
+            <div class="slide active" style="background-image: url('https://picsum.photos/id/20/1600/900')"></div>
+            <div class="slide" style="background-image: url('https://images.pexels.com/photos/5428836/pexels-photo-5428836.jpeg?w=1600&h=900&fit=crop')"></div>
+            <div class="slide" style="background-image: url('https://images.pexels.com/photos/5905713/pexels-photo-5905713.jpeg?w=1600&h=900&fit=crop')"></div>
+            <div class="slide" style="background-image: url('https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg?w=1600&h=900&fit=crop')"></div>
+             <div class="slide" style="background-image: url('https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg?w=1600&h=900&fit=crop')"></div>
+
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-right"><button class="glow-btn" id="takeTestBtn">✨ Take a Test</button></div>
+        </div>
+        <div class="hero-about-panel">
+            <h2>About Us</h2>
+            <p>TestNova is a next-gen assessment ecosystem blending AI analytics with immersive learning. We empower
+                ambitious minds to master skills faster, smarter, and with confidence.</p>
+        </div>
+    </section>
+
+    <section class="section scroll-animate" id="testimonials">
+        <div class="testimonials-wrapper">
+            <div class="section-title">Appreciation from our Learners</div>
+            <div class="testimonials-grid">
+                <div class="testi-card">
+                    <div class="avatar">JK</div>
+                    <div class="testi-name">Jakiya</div>
+                    <div class="testi-review">“The best exam software I've used. Simple, fast, and reliable.”
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <div class="testi-card">
+                    <div class="avatar">JT</div>
+                    <div class="testi-name">Jyoti</div>
+                    <div class="testi-review">“Absolute lifesaver! I was able to customize my study plan and take mock exams that felt just like the real thing.”
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <div class="testi-card">
+                    <div class="avatar">SB</div>
+                    <div class="testi-name">Sarbani</div>
+                    <div class="testi-review">“Best skill assessment tool. The real-time feedback boosted my prep.”
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <div class="testi-card">
+                    <div class="avatar">KS</div>
+                    <div class="testi-name">Khushi</div>
+                    <div class="testi-review">“User-friendly, smooth checkout, and great content. Highly recommended!"
+”
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+            <!-- Why Us Banner  -->
+            <div class="whyus-banner">
+                <h3>Why Us?</h3>
+                <div class="whyus-grid">
+                    <div class="whyus-item"><span>🧠</span> AI-driven insights</div>
+                    <div class="whyus-item"><span>🏆</span> Gamified tests</div>
+                    <div class="whyus-item"><span>📊</span> Real-time analytics</div>
+                    <div class="whyus-item"><span>🎓</span> Industry certification</div>
+                    <div class="whyus-item"><span>⚡</span> 24/7 support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section scroll-animate" id="courses">
+        <div class="section-title">Courses</div>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-icon">💻</div>
+                <h3>Full Stack Dev</h3>
+                <p>Master MERN, cloud, and real-world projects. Become job-ready.</p><button class="course-btn">Explore
+                    →</button>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">📊</div>
+                <h3>Data Science Pro</h3>
+                <p>Python, ML, AI & advanced analytics with capstone.</p><button class="course-btn">Explore →</button>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">🔒</div>
+                <h3>Cybersecurity</h3>
+                <p>Ethical hacking, defense, and risk management.</p><button class="course-btn">Explore →</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section scroll-animate" id="faq">
+        <div class="section-title">FAQs</div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">What is TestNova?</div>
+                <div class="faq-answer">TestNova is an advanced learning & assessment platform combining smart analytics
+                    with interactive courses to help students excel.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How do tests work?</div>
+                <div class="faq-answer">Our AI-powered tests adapt to your skill level, providing instant feedback and
+                    personalized recommendations for growth.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Are courses free or paid?</div>
+                <div class="faq-answer">We offer both free introductory modules and premium certification tracks with
+                    advanced content.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How do I track progress?</div>
+                <div class="faq-answer">Your personal dashboard shows real-time progress, strengths, and areas to
+                    improve with detailed analytics.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Is certification provided?</div>
+                <div class="faq-answer">Yes, upon completing premium courses you receive a verifiable
+                    industry-recognized certificate.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">TestNova.</div>
+                <p>Empowering students to master fundamentals through smart testing & AI-driven insights.</p>
+            </div>
+            <div class="footer-links-section">
+                <h4>Quick Links</h4><a href="#">About</a><a href="#">Courses</a><a href="#">Contact</a><a
+                    href="#">Privacy</a>
+            </div>
+            <div class="footer-social-section">
+                <h4>Connect With Us</h4>
+                <div class="social-item"><span class="social-icon">📷</span> Instagram</div>
+                <div class="social-item"><span class="social-icon">📘</span> Facebook</div>
+                <div class="social-item"><span class="social-icon">🐦</span> Twitter</div>
+                <div class="social-item"><span class="social-icon">💬</span> WhatsApp</div>
+                <div class="social-item"><span class="social-icon">✈️</span> Telegram</div>
+            </div>
+        </div>
+        <div class="copyright">© 2025 TestNova — Igniting potential with next-generation testing.</div>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        function nextSlide() { slides[currentSlide].classList.remove('active'); currentSlide = (currentSlide + 1) % slides.length; slides[currentSlide].classList.add('active'); }
+        setInterval(nextSlide, 5000);
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); });
+
+      
+        const animatedElements = document.querySelectorAll('.scroll-animate');
+        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }); }, { threshold: 0.2 });
+        animatedElements.forEach(el => observer.observe(el));
+
+        document.getElementById('takeTestBtn')?.addEventListener('click', () => { showToast('✨ Starting your assessment journey...'); });
+        document.querySelectorAll('.course-btn').forEach(btn => { btn.addEventListener('click', (e) => { const title = btn.closest('.course-card')?.querySelector('h3')?.innerText || 'course'; showToast(`🔍 Exploring ${title} — more details soon!`); }); });
+        function showToast(msg) { const toast = document.createElement('div'); toast.innerText = msg; toast.style.cssText = `position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:#00f5d4; color:#000; padding:12px 28px; border-radius:60px; font-weight:bold; z-index:9999; box-shadow:0 0 20px #00f5d4; backdrop-filter:blur(8px);`; document.body.appendChild(toast); setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400); }, 2000); }
+
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+                if (!isActive) faqItem.classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => { link.addEventListener('click', (e) => { e.preventDefault(); showToast(`✨ ${link.innerText} section — coming soon! ✨`); }); });
+        document.querySelectorAll('.social-item, .footer-links-section a').forEach(el => { el.addEventListener('click', (e) => { e.preventDefault(); showToast('🌐 Connect with us soon!'); }); });
+    </script>
+</body>
+
+</html>
